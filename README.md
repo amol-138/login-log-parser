@@ -29,7 +29,7 @@ How to Run the Project
 3. Open the terminal in VS Code.
 4. Run the following command:
 
-python log_parser.py
+python logsentry.py
 
 The program will read the authentication log file and display a summary of login activities.
 
@@ -41,3 +41,7 @@ LOGIN SUMMARY
 - Successful logins: 20
 - Failed logins: 30
 - Invalid records: 0
+
+Legal and Ethical Note
+
+Scanning or attacking systems you do not own or have written permission to test is illegal. This project uses only generated sample logs for educational purposes.
