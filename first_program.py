@@ -1,0 +1,5 @@
+print("Hello Mahmud!")
+print("I am learning Python.")
+print("I will build my first log parser.")
+print("My name is Mahmud")
+print("My project is called Login Log Parser")

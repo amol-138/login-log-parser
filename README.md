@@ -45,3 +45,27 @@ LOGIN SUMMARY
 Legal and Ethical Note
 
 Scanning or attacking systems you do not own or have written permission to test is illegal. This project uses only generated sample logs for educational purposes.
+
+## Week 2: Detecting Repeated Failed Logins
+
+This update detects suspicious login activity by identifying IP addresses with 5 or more failed login attempts within a 2-minute window.
+
+### Features
+
+- Counts failed logins per IP address.
+- Displays the top 5 IP addresses with failed logins.
+- Flags suspicious login activity.
+- Uses configurable failure thresholds and time windows.
+- Includes automated tests using pytest.
+
+### Running the Project
+
+Run:
+
+    python logsentry.py
+
+### Running Tests
+
+Run:
+
+    python -m pytest -v
