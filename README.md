@@ -69,3 +69,46 @@ Run:
 Run:
 
     python -m pytest -v
+
+Week 3: Linux Authentication Log Support and Alert Export
+
+This update extends LogSentry to support multiple authentication log formats and export suspicious login alerts.
+
+New Features
+
+- Supports the original custom authentication log format.
+- Supports realistic Linux SSH authentication log formats.
+- Allows users to select a format using the "--format" command-line option.
+- Handles missing and empty log files.
+- Displays warnings for unreadable log lines.
+- Detects suspicious IP addresses based on repeated failed login attempts.
+- Exports suspicious IP alerts to "alerts.csv" and "alerts.json".
+- Displays a clean login summary table in the terminal.
+- Includes automated tests using pytest.
+
+Running the Project
+
+For custom logs:
+
+python logsentry.py --format custom
+
+For Linux authentication logs:
+
+python logsentry.py --format linux
+
+Running Tests
+
+python -m pytest -v
+
+Alert Files
+
+The program automatically generates:
+
+- "alerts.csv"
+- "alerts.json"
+
+These files contain detected suspicious IP addresses.
+
+Ethical Use
+
+This project uses generated sample authentication logs. Only analyse systems and logs you own or have permission to access.
