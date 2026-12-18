@@ -1,94 +1,48 @@
-Login Log Parser
+LogSentry – Login Log Parser and Brute-Force Detector
 
 Project Overview
 
-The Login Log Parser is a Python program that reads authentication log files, extracts login information, and summarizes login activities.
+LogSentry is a Python-based security log analysis project that reads authentication logs, identifies failed login attempts, detects suspicious activity and displays security insights through a Streamlit dashboard.
 
-It identifies successful logins, failed login attempts, and invalid log records using Python and Regular Expressions.
+The project demonstrates how Python can help analyse authentication data and identify potentially suspicious login patterns.
 
 Features
 
-- Reads authentication log files.
-- Extracts login details using Regular Expressions.
-- Identifies successful login attempts.
-- Identifies failed login attempts.
-- Detects invalid log records.
-- Generates a summary of login activities.
+- Parses custom authentication logs.
+- Supports Linux SSH authentication logs.
+- Detects repeated failed login attempts.
+- Identifies suspicious IP addresses.
+- Displays the top IP addresses with failed logins.
+- Exports alerts to CSV and JSON.
+- Includes automated tests using pytest.
+- Provides an interactive Streamlit dashboard.
+- Visualises failed logins over time.
+- Displays flagged IP addresses and security alerts.
+- Accepts uploaded authentication log files.
 
 Technologies Used
 
 - Python
 - Regular Expressions (Regex)
-- Visual Studio Code (VS Code)
+- Streamlit
+- Pandas
+- Pytest
 - Git and GitHub
+- Visual Studio Code
 
-How to Run the Project
+Project Setup
 
-1. Make sure Python is installed on your computer.
-2. Open the project folder in Visual Studio Code.
-3. Open the terminal in VS Code.
-4. Run the following command:
+1. Install Python.
+2. Clone or download this repository.
+3. Open the project folder in Visual Studio Code.
+4. Open the terminal.
+5. Install the required packages:
 
-python logsentry.py
+python -m pip install streamlit pandas pytest
 
-The program will read the authentication log file and display a summary of login activities.
+Running the Log Parser
 
-Sample Output
-
-LOGIN SUMMARY
-
-- Total valid records: 50
-- Successful logins: 20
-- Failed logins: 30
-- Invalid records: 0
-
-Legal and Ethical Note
-
-Scanning or attacking systems you do not own or have written permission to test is illegal. This project uses only generated sample logs for educational purposes.
-
-## Week 2: Detecting Repeated Failed Logins
-
-This update detects suspicious login activity by identifying IP addresses with 5 or more failed login attempts within a 2-minute window.
-
-### Features
-
-- Counts failed logins per IP address.
-- Displays the top 5 IP addresses with failed logins.
-- Flags suspicious login activity.
-- Uses configurable failure thresholds and time windows.
-- Includes automated tests using pytest.
-
-### Running the Project
-
-Run:
-
-    python logsentry.py
-
-### Running Tests
-
-Run:
-
-    python -m pytest -v
-
-Week 3: Linux Authentication Log Support and Alert Export
-
-This update extends LogSentry to support multiple authentication log formats and export suspicious login alerts.
-
-New Features
-
-- Supports the original custom authentication log format.
-- Supports realistic Linux SSH authentication log formats.
-- Allows users to select a format using the "--format" command-line option.
-- Handles missing and empty log files.
-- Displays warnings for unreadable log lines.
-- Detects suspicious IP addresses based on repeated failed login attempts.
-- Exports suspicious IP alerts to "alerts.csv" and "alerts.json".
-- Displays a clean login summary table in the terminal.
-- Includes automated tests using pytest.
-
-Running the Project
-
-For custom logs:
+For custom authentication logs:
 
 python logsentry.py --format custom
 
@@ -96,19 +50,68 @@ For Linux authentication logs:
 
 python logsentry.py --format linux
 
-Running Tests
+Running the Dashboard
+
+Start the Streamlit dashboard:
+
+python -m streamlit run dashboard.py
+
+Open the local URL displayed in the terminal.
+
+Choose the log format and upload either "sample_auth.log" or "sample_linux_auth.log".
+
+The dashboard displays:
+
+- Total login attempts.
+- Failed login attempts.
+- Security alerts.
+- Failed login activity over time.
+- Flagged IP addresses.
+
+Running Automated Tests
 
 python -m pytest -v
 
-Alert Files
+Generated Alert Files
 
-The program automatically generates:
+The program generates:
 
 - "alerts.csv"
 - "alerts.json"
 
 These files contain detected suspicious IP addresses.
 
-Ethical Use
+Incident Report
 
-This project uses generated sample authentication logs. Only analyse systems and logs you own or have permission to access.
+See "INCIDENT.md" (INCIDENT.md) for the incident summary, timeline, potential impact and security recommendations based on the generated sample data.
+
+Week 4: Dashboard and Incident Summary
+
+This update introduces an interactive Streamlit dashboard for visualising login activity and security alerts.
+
+New Features
+
+- Upload authentication log files.
+- Display login statistics using summary metrics.
+- Visualise failed logins over time using a chart.
+- Display suspicious IP addresses in an alerts table.
+- Support both custom and Linux authentication log formats.
+- Provide an incident summary with security recommendations.
+
+Screenshots
+
+### Custom Dashboard
+
+![Custom Dashboard](screenshots/custom-dashboard.png)
+
+### Linux Dashboard
+
+![Linux Dashboard](screenshots/linux-dashboard.png)
+
+### Flagged IP Address
+
+![Flagged IP](screenshots/flagged-ip.png)
+
+Legal and Ethical Note
+
+This project uses generated sample authentication logs for educational purposes. Only analyse systems and logs you own or have explicit permission to access. Unauthorised access and attacks are illegal.
